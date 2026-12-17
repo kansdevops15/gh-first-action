@@ -1,37 +1,47 @@
+
 name: first workflow
 
 on:
   workflow_dispatch:
     inputs:
-    environment:
-      description: "Target Environment"
-      required: true
-      type: choice
-      options:
-      - dev
-      - sit
-      - uat
-      - pst
-      - prod
+      environment:
+        description: "Target Environment"
+        required: true
+        type: choice
+        options:
+          - dev
+          - sit
+          - uat
+          - pst
+          - prod
+
 run-name: >
   ${{ github.workflow }} | ${{ github.event.inputs.environment }}
 
 jobs:
   first-job:
     runs-on: ubuntu-latest
+
     steps:
       - name: Validate Inputs
         run: |
-          if [[ -z "${{ inputs.environment }}" ]]; then
-            echo "Error: Environment cannot be empty"
-            exit 1
-          fi
+          ENV="${{ inputs.environment }}"
+
+          case "$ENV" in
+            dev|sit|uat|pst|prod)
+              echo "Valid environment: $ENV"
+              ;;
+            *)
+              echo "Error: Invalid environment specified: $ENV"
+              exit 1
+              ;;
+          esac
 
       - name: Testing
         run: echo "First GHA workflow"
 
       - name: Display Environment
-        run: echo "Selected environment: ${{ inputs.environment }}"
+        run: echo "Target environment: ${{ inputs.environment }}"
 
       - name: End
         run: echo "End"
