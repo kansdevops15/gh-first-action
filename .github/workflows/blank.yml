@@ -1,0 +1,19 @@
+name: first workflow
+on:
+  workflow_dispatch:
+      inputs:
+        environment: 
+          description: "Target Environment"
+          required: true
+          type: choice
+          options:
+            - dev
+            - uat
+jobs:
+  first-job:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Testing
+        run: echo "First GHA workflow"
+      - name: End
+        run: echo "End"
