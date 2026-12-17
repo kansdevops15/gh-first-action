@@ -9,10 +9,18 @@ on:
           options:
             - dev
             - uat
+run-name: >
+  ${{ github.workflow }} | ${{ github.event.inputs.environment }}
 jobs:
   first-job:
     runs-on: ubuntu-latest
     steps:
+      - name: Validate Inputs
+        run: |
+          if [[ "${{github.event.inputs.environment }}" == "none" ]]; then
+            echo "Error: Invalid environment specified"
+            exit 1
+          fi
       - name: Testing
         run: echo "First GHA workflow"
       - name: End
