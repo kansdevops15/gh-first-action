@@ -16,7 +16,8 @@ on:
           - pst
           - prod
 
-run-name: "${{ github.workflow }} | ${{ inputs.environment }}"
+# run-name: "${{ github.workflow }} | ${{ inputs.environment }}"
+run-name: "${{ github.workflow }} | ENV: ${{ inputs.environment }} | Actor: ${{ github.actor }} | Run: #${{ github.run_number }}"
 
 jobs:
   first-job:
