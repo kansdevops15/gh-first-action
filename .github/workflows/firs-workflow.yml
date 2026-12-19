@@ -20,43 +20,35 @@ run-name: "${{ github.workflow }} | ${{ inputs.environment }}"
 
 jobs:
   first-job:
-    name: Validate and Execute
+    name: First Job
     runs-on: ubuntu-latest
 
     steps:
-      # Step 1: Validate Environment
       - name: Validate Inputs
         env:
           ENVIRONMENT: ${{ inputs.environment }}
         run: |
-          echo "Validating target environment..."
+          echo "Validating environment: $ENVIRONMENT"
 
-          case "$ENVIRONMENT" in
-            dev|sit|uat|pst|prod)
-              echo "Environment validation successful: $ENVIRONMENT"
-              ;;
-            *)
-              echo "::error::Invalid environment specified: $ENVIRONMENT"
-              exit 1
-              ;;
-          esac
+          if [[ "$ENVIRONMENT" != "dev" && \
+                "$ENVIRONMENT" != "sit" && \
+                "$ENVIRONMENT" != "uat" && \
+                "$ENVIRONMENT" != "pst" && \
+                "$ENVIRONMENT" != "prod" ]]; then
+            echo "::error::Invalid environment specified"
+            exit 1
+          fi
 
-      # Step 2: Testing
+          echo "Environment validation successful"
+
       - name: Testing
         run: |
           echo "First GHA workflow"
-          echo "Workflow execution started"
 
-      # Step 3: Display Selected Environment
       - name: Display Environment
-        env:
-          ENVIRONMENT: ${{ inputs.environment }}
         run: |
-          echo "================================"
-          echo "Target Environment: $ENVIRONMENT"
-          echo "================================"
+          echo "Selected environment: ${{ inputs.environment }}"
 
-      # Step 4: End
       - name: End
         run: |
-          echo "Workflow completed successfully"
+          echo "End"
